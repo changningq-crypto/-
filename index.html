@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>货运流程原型</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="phone" data-view="home" aria-label="货运流程原型">
+      <section class="screen home-screen" data-screen="home">
+        <img src="./assets/screens/home.png" alt="首页" />
+        <button class="hotspot home-full" data-target="full-detail" aria-label="现在用车"></button>
+        <button class="hotspot home-carpool" data-target="carpool" aria-label="货运拼车派券"></button>
+      </section>
+
+      <section class="screen home-car-screen" data-screen="home-car">
+        <img src="./assets/screens/home-car.png" alt="首页-小车-常规态2" />
+        <button class="hotspot back-home" data-target="home" aria-label="返回首页"></button>
+        <button class="hotspot homecar-full" data-target="full-start" aria-label="整车发货"></button>
+      </section>
+
+      <section class="screen full-start-screen" data-screen="full-start">
+        <img src="./assets/screens/full-start.png" alt="整车发货" />
+        <button class="hotspot back-home" data-target="home" aria-label="返回首页"></button>
+        <button class="hotspot fullstart-detail" data-target="full-detail" aria-label="填写整车详细信息"></button>
+        <button class="hotspot fullstart-carpool" data-target="carpool" aria-label="切换拼车"></button>
+      </section>
+
+      <section class="screen full-detail-screen" data-screen="full-detail">
+        <img src="./assets/screens/full-detail.png" alt="整车详细信息填写" />
+        <button class="hotspot back-home" data-target="home" aria-label="返回首页"></button>
+        <button class="hotspot full-select" data-target="detail-select" aria-label="选择地址"></button>
+        <button class="hotspot full-carpool" data-target="carpool" aria-label="切换拼车"></button>
+        <button class="hotspot full-next" data-target="matching-a" aria-label="下一步"></button>
+      </section>
+
+      <section class="screen detail-select-screen" data-screen="detail-select">
+        <img src="./assets/screens/detail-select.png" alt="详细信息选择" />
+        <button class="hotspot back-full" data-target="full-detail" aria-label="返回整车详细信息"></button>
+        <button class="hotspot select-place-1" data-target="full-detail" aria-label="选择地址"></button>
+        <button class="hotspot select-place-2" data-target="full-detail" aria-label="选择地址"></button>
+      </section>
+
+      <section class="screen carpool-screen" data-screen="carpool">
+        <img src="./assets/screens/carpool.png" alt="拼车发货" />
+        <button class="hotspot carpool-back" data-target="home" aria-label="返回首页"></button>
+        <button class="hotspot carpool-full" data-target="full-detail" aria-label="切换整车"></button>
+        <button class="hotspot carpool-submit" data-target="matching-b" aria-label="提交拼车"></button>
+      </section>
+
+      <section class="screen matching-a-screen" data-screen="matching-a">
+        <img src="./assets/screens/matching-a.png" alt="匹配司机" />
+        <button class="hotspot matching-cancel" data-target="cancel-a" aria-label="取消订单"></button>
+        <button class="hotspot matching-carpool" data-target="carpool" aria-label="转拼车"></button>
+        <button class="hotspot matching-next" data-target="tracking-a" aria-label="模拟司机接单"></button>
+        <button class="hotspot matching-progress" data-target="tracking-a" aria-label="查看进度"></button>
+      </section>
+
+      <section class="screen matching-b-screen" data-screen="matching-b">
+        <img src="./assets/screens/matching-b.png" alt="匹配司机" />
+        <button class="hotspot matching-cancel" data-target="cancel-b" aria-label="取消订单"></button>
+        <button class="hotspot matching-refresh" data-action="已刷新货源，继续等待司机接单" aria-label="去刷新"></button>
+        <button class="hotspot matching-next" data-target="tracking-b" aria-label="模拟司机接单"></button>
+        <button class="hotspot matching-progress" data-target="tracking-b" aria-label="查看进度"></button>
+      </section>
+
+      <section class="screen tracking-a-screen tall" data-screen="tracking-a">
+        <img src="./assets/screens/tracking-a.png" alt="拼车运输过程追踪" />
+        <button class="hotspot tracking-back" data-target="matching-a" aria-label="返回匹配司机"></button>
+        <button class="hotspot tracking-safe" data-action="安全中心已打开" aria-label="安全中心"></button>
+        <button class="hotspot tracking-remind" data-action="已开启微信提醒" aria-label="开启微信提醒"></button>
+        <button class="hotspot tracking-alarm" data-action="已打开报警入口" aria-label="立即报警"></button>
+        <button class="hotspot tracking-share" data-action="分享行程已准备好" aria-label="分享行程"></button>
+        <button class="hotspot tracking-time" data-action="已打开改用车时间" aria-label="改用车时间"></button>
+        <button class="hotspot tracking-cancel" data-target="cancel-a" aria-label="取消订单"></button>
+        <button class="hotspot tracking-more" data-action="更多操作已打开" aria-label="更多"></button>
+        <button class="hotspot tracking-deposit" data-action="押金进度：司机已支付押金" aria-label="查看押金进度"></button>
+        <button class="hotspot tracking-complete" data-target="complete-a" aria-label="模拟完成"></button>
+      </section>
+
+      <section class="screen tracking-b-screen tall" data-screen="tracking-b">
+        <img src="./assets/screens/tracking-b.png" alt="拼车运输过程追踪" />
+        <button class="hotspot tracking-back" data-target="matching-b" aria-label="返回匹配司机"></button>
+        <button class="hotspot tracking-safe" data-action="安全中心已打开" aria-label="安全中心"></button>
+        <button class="hotspot tracking-remind" data-action="已开启微信提醒" aria-label="开启微信提醒"></button>
+        <button class="hotspot tracking-alarm" data-action="已打开报警入口" aria-label="立即报警"></button>
+        <button class="hotspot tracking-share" data-action="分享行程已准备好" aria-label="分享行程"></button>
+        <button class="hotspot tracking-time" data-action="已打开改用车时间" aria-label="改用车时间"></button>
+        <button class="hotspot tracking-cancel" data-target="cancel-b" aria-label="取消订单"></button>
+        <button class="hotspot tracking-more" data-action="更多操作已打开" aria-label="更多"></button>
+        <button class="hotspot tracking-deposit" data-action="押金进度：司机已支付押金" aria-label="查看押金进度"></button>
+        <button class="hotspot tracking-complete" data-target="complete-b" aria-label="模拟完成"></button>
+      </section>
+
+      <section class="screen cancel-a-screen tall" data-screen="cancel-a">
+        <img src="./assets/screens/cancel-a.png" alt="取消订单" />
+        <button class="hotspot again" data-target="home" aria-label="再来一单"></button>
+      </section>
+
+      <section class="screen cancel-b-screen tall" data-screen="cancel-b">
+        <img src="./assets/screens/cancel-b.png" alt="取消订单" />
+        <button class="hotspot again" data-target="home" aria-label="再来一单"></button>
+      </section>
+
+      <section class="screen complete-a-screen tall" data-screen="complete-a">
+        <img src="./assets/screens/complete-a.png" alt="订单完成" />
+        <button class="hotspot again" data-target="home" aria-label="再来一单"></button>
+      </section>
+
+      <section class="screen complete-b-screen tall" data-screen="complete-b">
+        <img src="./assets/screens/complete-b.png" alt="订单完成" />
+        <button class="hotspot again" data-target="home" aria-label="再来一单"></button>
+      </section>
+      <div class="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <script>
+      const phone = document.querySelector(".phone");
+      const toast = document.querySelector(".toast");
+      let toastTimer;
+      const go = (target) => {
+        phone.dataset.view = target;
+        phone.scrollTop = 0;
+      };
+      const showToast = (message) => {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 1400);
+      };
+
+      document.querySelectorAll("[data-target]").forEach((item) => {
+        item.addEventListener("click", () => go(item.dataset.target));
+      });
+      document.querySelectorAll("[data-action]").forEach((item) => {
+        item.addEventListener("click", () => showToast(item.dataset.action));
+      });
+    </script>
+  </body>
+</html>

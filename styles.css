@@ -1,0 +1,342 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: start center;
+  padding: 16px 0;
+  background: #d8d9dd;
+  font-family: "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+}
+
+button {
+  border: 0;
+  padding: 0;
+  font: inherit;
+  background: transparent;
+}
+
+.phone {
+  --phone-scale: 1;
+  position: relative;
+  width: 375px;
+  height: 812px;
+  overflow: hidden;
+  background: #f3f4f5;
+  border-radius: 30px;
+  box-shadow: 0 24px 70px rgba(13, 20, 32, 0.3);
+  transform: scale(var(--phone-scale));
+  transform-origin: top center;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+  background: #f3f4f5;
+}
+
+.screen.tall {
+  overflow-y: auto;
+}
+
+.screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.phone[data-view="home"] .home-screen,
+.phone[data-view="home-car"] .home-car-screen,
+.phone[data-view="full-start"] .full-start-screen,
+.phone[data-view="full-detail"] .full-detail-screen,
+.phone[data-view="detail-select"] .detail-select-screen,
+.phone[data-view="carpool"] .carpool-screen,
+.phone[data-view="matching-a"] .matching-a-screen,
+.phone[data-view="matching-b"] .matching-b-screen,
+.phone[data-view="tracking-a"] .tracking-a-screen,
+.phone[data-view="tracking-b"] .tracking-b-screen,
+.phone[data-view="cancel-a"] .cancel-a-screen,
+.phone[data-view="cancel-b"] .cancel-b-screen,
+.phone[data-view="complete-a"] .complete-a-screen,
+.phone[data-view="complete-b"] .complete-b-screen {
+  display: block;
+}
+
+.hotspot {
+  position: absolute;
+  z-index: 5;
+  display: block;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0);
+}
+
+.back-home,
+.back-full,
+.carpool-back {
+  left: 16px;
+  top: 92px;
+  width: 94px;
+  height: 58px;
+}
+
+.home-full {
+  left: 26px;
+  top: 670px;
+  width: 219px;
+  height: 58px;
+}
+
+.home-carpool {
+  left: 24px;
+  top: 637px;
+  width: 260px;
+  height: 42px;
+}
+
+.homecar-full {
+  left: 20px;
+  top: 604px;
+  width: 330px;
+  height: 126px;
+}
+
+.fullstart-detail {
+  left: 52px;
+  top: 268px;
+  width: 230px;
+  height: 48px;
+}
+
+.fullstart-carpool {
+  left: 272px;
+  top: 604px;
+  width: 74px;
+  height: 64px;
+}
+
+.full-select {
+  left: 48px;
+  top: 268px;
+  width: 235px;
+  height: 48px;
+}
+
+.full-carpool {
+  left: 26px;
+  top: 610px;
+  width: 323px;
+  height: 62px;
+}
+
+.full-next {
+  left: 24px;
+  top: 670px;
+  width: 328px;
+  height: 58px;
+}
+
+.select-place-1 {
+  left: 24px;
+  top: 191px;
+  width: 327px;
+  height: 62px;
+}
+
+.select-place-2 {
+  left: 24px;
+  top: 253px;
+  width: 327px;
+  height: 62px;
+}
+
+.carpool-full {
+  left: 12px;
+  top: 493px;
+  width: 348px;
+  height: 62px;
+  z-index: 6;
+}
+
+.carpool-submit {
+  left: 10px;
+  top: 555px;
+  width: 355px;
+  height: 151px;
+}
+
+.matching-cancel {
+  left: 14px;
+  top: 48px;
+  width: 82px;
+  height: 42px;
+}
+
+.matching-carpool {
+  left: 278px;
+  top: 482px;
+  width: 72px;
+  height: 46px;
+}
+
+.matching-refresh {
+  left: 278px;
+  top: 482px;
+  width: 72px;
+  height: 46px;
+}
+
+.matching-next {
+  left: 18px;
+  top: 100px;
+  width: 335px;
+  height: 76px;
+}
+
+.matching-progress {
+  left: 258px;
+  top: 520px;
+  width: 92px;
+  height: 42px;
+}
+
+.tracking-cancel {
+  left: 224px;
+  top: 448px;
+  width: 102px;
+  height: 72px;
+}
+
+.tracking-back {
+  left: 10px;
+  top: 34px;
+  width: 54px;
+  height: 54px;
+}
+
+.tracking-safe {
+  left: 270px;
+  top: 210px;
+  width: 80px;
+  height: 44px;
+}
+
+.tracking-remind {
+  left: 275px;
+  top: 304px;
+  width: 64px;
+  height: 34px;
+}
+
+.tracking-alarm {
+  left: 18px;
+  top: 450px;
+  width: 62px;
+  height: 68px;
+}
+
+.tracking-share {
+  left: 82px;
+  top: 450px;
+  width: 62px;
+  height: 68px;
+}
+
+.tracking-time {
+  left: 148px;
+  top: 450px;
+  width: 82px;
+  height: 68px;
+}
+
+.tracking-more {
+  left: 326px;
+  top: 450px;
+  width: 42px;
+  height: 68px;
+}
+
+.tracking-deposit {
+  left: 18px;
+  top: 526px;
+  width: 338px;
+  height: 82px;
+}
+
+.tracking-complete {
+  left: 0;
+  top: 0;
+  width: 375px;
+  height: 913px;
+  z-index: 4;
+}
+
+.again {
+  left: 20px;
+  top: 724px;
+  width: 335px;
+  height: 88px;
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 46px;
+  z-index: 20;
+  max-width: 260px;
+  padding: 10px 14px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.74);
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (min-width: 421px) and (max-height: 860px) {
+  body {
+    overflow: hidden;
+  }
+
+  .phone {
+    --phone-scale: 0.86;
+    margin-bottom: -114px;
+  }
+}
+
+@media (min-width: 421px) and (max-height: 760px) {
+  .phone {
+    --phone-scale: 0.82;
+    margin-bottom: -146px;
+  }
+}
+
+@media (max-width: 420px) {
+  body {
+    display: block;
+    padding: 0;
+    background: #f3f4f5;
+  }
+
+  .phone {
+    width: 100vw;
+    height: 100vh;
+    min-height: 812px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
